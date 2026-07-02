@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="About Prakrati Sharma, a 4th semester BCA student building skills in web design, programming, and databases."
+    />
+    <title>About | Prakrati Sharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --ink: #09090b;
+        --muted: #52525b;
+        --soft: #e4e4e7;
+        --primary: #18181b;
+        --accent: #2563eb;
+        --accent-soft: #dbeafe;
+        --green: #16a34a;
+        --shadow: 0 24px 70px rgba(24, 24, 27, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 5%, rgba(37, 99, 235, 0.13), transparent 30%),
+          linear-gradient(135deg, #fafafa 0%, #f4f4f5 48%, #eef2ff 100%);
+        font-family: "Archivo", Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page-shell {
+        width: min(1160px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 16px;
+        z-index: 10;
+        padding: 16px 0 0;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 14px;
+        border: 1px solid rgba(228, 228, 231, 0.9);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 12px 35px rgba(24, 24, 27, 0.08);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: var(--primary);
+        font-size: 0.95rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-links a,
+      .button {
+        border-radius: 999px;
+        transition:
+          background 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .nav-links a {
+        padding: 10px 14px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible,
+      .nav-links a.active {
+        color: var(--ink);
+        background: #f4f4f5;
+      }
+
+      .about-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.75fr);
+        gap: 28px;
+        align-items: stretch;
+        padding: 72px 0 44px;
+      }
+
+      .hero-panel,
+      .profile-panel,
+      .content-card,
+      .timeline,
+      .goal-panel {
+        border: 1px solid rgba(228, 228, 231, 0.95);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-panel,
+      .profile-panel {
+        border-radius: 28px;
+        padding: 34px;
+      }
+
+      .hero-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 520px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 18px;
+        padding: 8px 12px;
+        border: 1px solid var(--soft);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--muted);
+        font-size: 0.91rem;
+        font-weight: 700;
+      }
+
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.12);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(3rem, 6.8vw, 6.4rem);
+        line-height: 0.92;
+      }
+
+      .hero-copy {
+        max-width: 690px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.7vw, 1.16rem);
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .button.primary {
+        color: #fff;
+        background: var(--accent);
+        box-shadow: 0 14px 30px rgba(37, 99, 235, 0.24);
+      }
+
+      .button.secondary {
+        border-color: var(--soft);
+        background: rgba(255, 255, 255, 0.76);
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .button.primary:hover,
+      .button.primary:focus-visible {
+        background: #1d4ed8;
+      }
+
+      .button.secondary:hover,
+      .button.secondary:focus-visible {
+        border-color: #cbd5e1;
+        background: #fff;
+      }
+
+      .profile-panel {
+        display: grid;
+        align-content: space-between;
+        gap: 22px;
+      }
+
+      .portrait {
+        display: grid;
+        width: min(100%, 260px);
+        aspect-ratio: 1;
+        place-items: center;
+        justify-self: center;
+        border: 1px solid rgba(37, 99, 235, 0.16);
+        border-radius: 50%;
+        background:
+          linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(24, 24, 27, 0.96)),
+          repeating-linear-gradient(45deg, transparent 0 10px, rgba(255, 255, 255, 0.12) 10px 11px);
+        color: #fff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(4rem, 10vw, 6.6rem);
+        font-weight: 700;
+        box-shadow: inset 0 0 0 14px rgba(255, 255, 255, 0.08);
+      }
+
+      .quick-facts {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .quick-facts li {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--soft);
+        color: var(--muted);
+      }
+
+      .quick-facts li:last-child {
+        border-bottom: 0;
+      }
+
+      .quick-facts strong {
+        color: var(--ink);
+      }
+
+      .section {
+        padding: 34px 0 76px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+      }
+
+      .section-head p {
+        max-width: 470px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .content-card,
+      .timeline,
+      .goal-panel {
+        border-radius: 24px;
+        padding: 26px;
+      }
+
+      .content-card p,
+      .goal-panel p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .content-card p + p {
+        margin-top: 16px;
+      }
+
+      .highlight-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .highlight {
+        min-height: 130px;
+        padding: 18px;
+        border: 1px solid var(--soft);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.76);
+      }
+
+      .highlight strong {
+        display: block;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.5rem;
+      }
+
+      .highlight span {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .timeline-list {
+        display: grid;
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 30px;
+      }
+
+      .timeline-item::before {
+        position: absolute;
+        top: 5px;
+        left: 0;
+        width: 11px;
+        height: 11px;
+        border: 4px solid var(--accent-soft);
+        border-radius: 50%;
+        background: var(--accent);
+        content: "";
+      }
+
+      .timeline-item h3 {
+        margin: 0 0 6px;
+        font-size: 1.08rem;
+      }
+
+      .timeline-item p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.58;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+
+      .skill-card {
+        min-height: 188px;
+        padding: 22px;
+        border: 1px solid var(--soft);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.76);
+        transition:
+          border-color 180ms ease,
+          box-shadow 180ms ease,
+          transform 180ms ease;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(37, 99, 235, 0.42);
+        box-shadow: 0 18px 44px rgba(24, 24, 27, 0.09);
+      }
+
+      .icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 14px;
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .skill-card h3 {
+        margin: 24px 0 10px;
+        font-size: 1.08rem;
+      }
+
+      .skill-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.58;
+      }
+
+      .goal-panel {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 24px;
+        align-items: center;
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .goal-panel h2 {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+      }
+
+      .goal-panel p {
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      .goal-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .goal-tags span {
+        padding: 10px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        font-weight: 700;
+      }
+
+      .footer {
+        padding: 34px 0 28px;
+        border-top: 1px solid var(--soft);
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+
+      @keyframes floatIn {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-panel,
+      .profile-panel,
+      .content-card,
+      .timeline,
+      .skill-card,
+      .goal-panel {
+        animation: floatIn 650ms ease both;
+      }
+
+      .profile-panel,
+      .timeline {
+        animation-delay: 110ms;
+      }
+
+      .skill-card:nth-child(2) {
+        animation-delay: 80ms;
+      }
+
+      .skill-card:nth-child(3) {
+        animation-delay: 160ms;
+      }
+
+      .skill-card:nth-child(4) {
+        animation-delay: 240ms;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media (max-width: 920px) {
+        .about-hero,
+        .story-grid,
+        .goal-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .about-hero {
+          padding-top: 52px;
+        }
+
+        .hero-panel {
+          min-height: auto;
+        }
+
+        .highlight-grid,
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 680px) {
+        .page-shell {
+          width: min(100% - 24px, 1160px);
+        }
+
+        .site-header {
+          top: 10px;
+        }
+
+        .nav {
+          align-items: flex-start;
+          border-radius: 24px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .about-hero {
+          padding: 44px 0 32px;
+        }
+
+        .hero-panel,
+        .profile-panel,
+        .content-card,
+        .timeline,
+        .goal-panel {
+          padding: 22px;
+        }
+
+        .hero-actions,
+        .footer-inner,
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .highlight-grid,
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header page-shell">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="Prakrati Sharma home">
+          <span class="brand-mark">PS</span>
+          <span>Prakrati Sharma</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html#focus">Focus</a>
+          <a class="active" href="about.html" aria-current="page">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="hero-panel">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> 4th Semester BCA Student</p>
+            <h1 id="about-title">About Prakrati Sharma</h1>
+            <p class="hero-copy">
+              Prakrati is a focused Bachelor of Computer Applications student who is building
+              her confidence through practical learning, clean web layouts, programming logic,
+              and steady academic progress.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href="#story">
+              Read Story
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <path d="m19 12-7 7-7-7"></path>
+              </svg>
+            </a>
+            <a class="button secondary" href="contact.html">
+              Contact Prakrati
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4z"></path>
+                <path d="m22 6-10 7L2 6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="profile-panel" aria-label="Prakrati Sharma profile summary">
+          <div class="portrait" aria-hidden="true">PS</div>
+          <ul class="quick-facts">
+            <li><span>Program</span><strong>BCA</strong></li>
+            <li><span>Semester</span><strong>4th</strong></li>
+            <li><span>Focus</span><strong>Web and Programming</strong></li>
+            <li><span>Location</span><strong>Nepal</strong></li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="story" class="section" aria-labelledby="story-title">
+        <div class="section-head">
+          <h2 id="story-title">Student Story</h2>
+          <p>
+            A short introduction to her current learning path, strengths, and academic mindset.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="content-card">
+            <p>
+              Prakrati Sharma is currently studying in the 4th semester of BCA. She is
+              interested in how websites are planned, designed, coded, and improved through
+              consistent practice. Her work is still growing, but the foundation is already
+              clear: learn the basics properly, keep projects organized, and improve one step
+              at a time.
+            </p>
+            <p>
+              As a student, she values clean presentation, simple communication, and practical
+              learning. This portfolio is designed to become a record of her assignments,
+              practice projects, certificates, and future technical achievements.
+            </p>
+            <div class="highlight-grid" aria-label="Profile highlights">
+              <div class="highlight">
+                <strong>4th</strong>
+                <span>Semester BCA learner</span>
+              </div>
+              <div class="highlight">
+                <strong>6+</strong>
+                <span>Core skills being developed</span>
+              </div>
+              <div class="highlight">
+                <strong>Web</strong>
+                <span>Main portfolio direction</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="timeline" aria-labelledby="timeline-title">
+            <h2 id="timeline-title">Learning Timeline</h2>
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <h3>Foundation Stage</h3>
+                <p>Built understanding of computer fundamentals, logic, and basic programming concepts.</p>
+              </li>
+              <li class="timeline-item">
+                <h3>Current Semester</h3>
+                <p>Practicing web design, DBMS concepts, Java basics, and academic project structure.</p>
+              </li>
+              <li class="timeline-item">
+                <h3>Next Goal</h3>
+                <p>Create polished student projects and document them clearly inside this portfolio.</p>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="skills-title">
+        <div class="section-head">
+          <h2 id="skills-title">Skills In Progress</h2>
+          <p>
+            These are the areas Prakrati is actively practicing as part of her BCA learning journey.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m16 18 6-6-6-6"></path>
+                <path d="m8 6-6 6 6 6"></path>
+              </svg>
+            </span>
+            <h3>HTML and CSS</h3>
+            <p>Creating responsive pages with semantic structure, visual hierarchy, and clean styling.</p>
+          </article>
+          <article class="skill-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+            </span>
+            <h3>Programming Logic</h3>
+            <p>Practicing structured thinking through C programming, Java basics, and problem solving.</p>
+          </article>
+          <article class="skill-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"></path>
+                <path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"></path>
+              </svg>
+            </span>
+            <h3>DBMS</h3>
+            <p>Learning how data is stored, organized, queried, and connected to real applications.</p>
+          </article>
+          <article class="skill-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 3h18v18H3z"></path>
+                <path d="M9 3v18"></path>
+                <path d="M3 9h18"></path>
+              </svg>
+            </span>
+            <h3>UI Design</h3>
+            <p>Understanding spacing, layout, contrast, typography, and user-friendly presentation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="goal-title">
+        <div class="goal-panel">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> Growing portfolio</p>
+            <h2 id="goal-title">Her Current Goal</h2>
+          </div>
+          <div>
+            <p>
+              Prakrati's goal is to turn classroom learning into visible work: small projects,
+              clear documentation, and a portfolio that shows progress honestly. The next step is
+              adding project pages, certificates, and real academic work samples.
+            </p>
+            <div class="goal-tags">
+              <span>Build Projects</span>
+              <span>Improve Code</span>
+              <span>Document Work</span>
+              <span>Practice Daily</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner page-shell">
+        <p>Designed for Prakrati Sharma's student portfolio.</p>
+        <a class="button secondary" href="contact.html">Get In Touch</a>
+      </div>
+    </footer>
+  </body>
+</html>
