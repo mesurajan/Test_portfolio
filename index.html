@@ -3,7 +3,685 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <meta
+      name="description"
+      content="Portfolio homepage for Prakrati Sharma, a 4th semester BCA student."
+    />
+    <title>Prakrati Sharma | BCA Student Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --ink: #09090b;
+        --muted: #52525b;
+        --soft: #e4e4e7;
+        --primary: #18181b;
+        --accent: #2563eb;
+        --accent-soft: #dbeafe;
+        --green: #16a34a;
+        --shadow: 0 24px 70px rgba(24, 24, 27, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 5%, rgba(37, 99, 235, 0.13), transparent 30%),
+          linear-gradient(135deg, #fafafa 0%, #f4f4f5 48%, #eef2ff 100%);
+        font-family: "Archivo", Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page-shell {
+        width: min(1160px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 16px;
+        z-index: 10;
+        padding: 16px 0 0;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 14px;
+        border: 1px solid rgba(228, 228, 231, 0.9);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 12px 35px rgba(24, 24, 27, 0.08);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: var(--primary);
+        font-size: 0.95rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-links a,
+      .button {
+        border-radius: 999px;
+        transition:
+          background 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .nav-links a {
+        padding: 10px 14px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--ink);
+        background: #f4f4f5;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(310px, 0.72fr);
+        gap: 36px;
+        align-items: center;
+        min-height: calc(100vh - 88px);
+        padding: 72px 0 44px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 18px;
+        padding: 8px 12px;
+        border: 1px solid var(--soft);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--muted);
+        font-size: 0.91rem;
+        font-weight: 700;
+      }
+
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.12);
+      }
+
+      h1 {
+        max-width: 780px;
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(3rem, 7vw, 6.8rem);
+        line-height: 0.92;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        max-width: 660px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.8vw, 1.2rem);
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 34px 0 0;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .button.primary {
+        color: #fff;
+        background: var(--accent);
+        box-shadow: 0 14px 30px rgba(37, 99, 235, 0.24);
+      }
+
+      .button.secondary {
+        border-color: var(--soft);
+        background: rgba(255, 255, 255, 0.76);
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .button.primary:hover,
+      .button.primary:focus-visible {
+        background: #1d4ed8;
+      }
+
+      .button.secondary:hover,
+      .button.secondary:focus-visible {
+        border-color: #cbd5e1;
+        background: #fff;
+      }
+
+      .hero-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(228, 228, 231, 0.95);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: var(--shadow);
+      }
+
+      .profile-visual {
+        display: grid;
+        min-height: 520px;
+        padding: 26px;
+        align-content: space-between;
+        background:
+          linear-gradient(160deg, rgba(37, 99, 235, 0.14), transparent 42%),
+          linear-gradient(25deg, #ffffff 0%, #f8fafc 64%, #dbeafe 100%);
+      }
+
+      .portrait {
+        display: grid;
+        width: min(100%, 315px);
+        aspect-ratio: 1;
+        place-items: center;
+        justify-self: center;
+        align-self: center;
+        border: 1px solid rgba(37, 99, 235, 0.16);
+        border-radius: 50%;
+        background:
+          linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(24, 24, 27, 0.96)),
+          repeating-linear-gradient(45deg, transparent 0 10px, rgba(255, 255, 255, 0.12) 10px 11px);
+        color: #fff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(4.6rem, 12vw, 8rem);
+        font-weight: 700;
+        box-shadow: inset 0 0 0 16px rgba(255, 255, 255, 0.08);
+      }
+
+      .info-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .mini-stat {
+        min-height: 86px;
+        padding: 14px;
+        border: 1px solid rgba(228, 228, 231, 0.95);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.86);
+      }
+
+      .mini-stat strong {
+        display: block;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.35rem;
+      }
+
+      .mini-stat span {
+        display: block;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.35;
+      }
+
+      .section {
+        padding: 34px 0 76px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 22px;
+      }
+
+      .section h2 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+      }
+
+      .section-head p {
+        max-width: 430px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .focus-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+
+      .focus-card {
+        min-height: 190px;
+        padding: 22px;
+        border: 1px solid var(--soft);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.76);
+        transition:
+          border-color 180ms ease,
+          box-shadow 180ms ease,
+          transform 180ms ease;
+      }
+
+      .focus-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(37, 99, 235, 0.42);
+        box-shadow: 0 18px 44px rgba(24, 24, 27, 0.09);
+      }
+
+      .icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 14px;
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .focus-card h3 {
+        margin: 24px 0 10px;
+        font-size: 1.08rem;
+      }
+
+      .focus-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.58;
+      }
+
+      .about-band {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 24px;
+        align-items: stretch;
+        padding: 26px;
+        border: 1px solid var(--soft);
+        border-radius: 28px;
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .about-band h2 {
+        color: #fff;
+      }
+
+      .about-band p {
+        color: rgba(255, 255, 255, 0.76);
+        line-height: 1.75;
+      }
+
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: start;
+        gap: 10px;
+      }
+
+      .skill-tags span {
+        padding: 10px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        font-weight: 700;
+      }
+
+      .footer {
+        padding: 34px 0 28px;
+        border-top: 1px solid var(--soft);
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+
+      @keyframes floatIn {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-text,
+      .hero-card,
+      .focus-card,
+      .about-band {
+        animation: floatIn 650ms ease both;
+      }
+
+      .hero-card {
+        animation-delay: 120ms;
+      }
+
+      .focus-card:nth-child(2) {
+        animation-delay: 80ms;
+      }
+
+      .focus-card:nth-child(3) {
+        animation-delay: 160ms;
+      }
+
+      .focus-card:nth-child(4) {
+        animation-delay: 240ms;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media (max-width: 920px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding-top: 52px;
+        }
+
+        .profile-visual {
+          min-height: 430px;
+        }
+
+        .focus-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .about-band {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .page-shell {
+          width: min(100% - 24px, 1160px);
+        }
+
+        .site-header {
+          top: 10px;
+        }
+
+        .nav {
+          align-items: flex-start;
+          border-radius: 24px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 44px 0 32px;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .profile-visual {
+          min-height: 390px;
+          padding: 18px;
+        }
+
+        .info-strip,
+        .focus-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .mini-stat {
+          min-height: auto;
+        }
+
+        .section-head,
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .about-band {
+          padding: 22px;
+        }
+      }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <header class="site-header page-shell">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="Prakrati Sharma home">
+          <span class="brand-mark">PS</span>
+          <span>Prakrati Sharma</span>
+        </a>
+        <div class="nav-links">
+          <a href="#focus">Focus</a>
+          <a href="#about">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="home" class="page-shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="status-dot"></span> 4th Semester BCA Student</p>
+          <h1 id="hero-title">Prakrati Sharma</h1>
+          <p class="hero-copy">
+            A curious BCA student building a strong foundation in programming, web design,
+            databases, and problem solving. This portfolio is her growing digital space for
+            coursework, practice projects, and future achievements.
+          </p>
+          <div class="hero-actions" aria-label="Portfolio actions">
+            <a class="button primary" href="#focus">
+              Explore Profile
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="button secondary" href="contact.html">
+              Get In Touch
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4z"></path>
+                <path d="m22 6-10 7L2 6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Student snapshot">
+          <div class="profile-visual">
+            <div class="portrait" aria-hidden="true">PS</div>
+            <div class="info-strip">
+              <div class="mini-stat">
+                <strong>BCA</strong>
+                <span>Bachelor of Computer Applications</span>
+              </div>
+              <div class="mini-stat">
+                <strong>4th</strong>
+                <span>Semester learner</span>
+              </div>
+              <div class="mini-stat">
+                <strong>Web</strong>
+                <span>HTML, CSS and programming basics</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="focus" class="section" aria-labelledby="focus-title">
+        <div class="section-head">
+          <h2 id="focus-title">Learning Focus</h2>
+          <p>
+            A homepage preview of Prakrati's academic interests and the skills she is
+            actively shaping during her BCA journey.
+          </p>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m16 18 6-6-6-6"></path>
+                <path d="m8 6-6 6 6 6"></path>
+              </svg>
+            </span>
+            <h3>Frontend Basics</h3>
+            <p>Creating clean layouts with semantic HTML, responsive CSS, and accessible UI patterns.</p>
+          </article>
+          <article class="focus-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"></path>
+                <path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"></path>
+              </svg>
+            </span>
+            <h3>Database Concepts</h3>
+            <p>Understanding data organization, SQL basics, and how applications store information.</p>
+          </article>
+          <article class="focus-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+            </span>
+            <h3>Academic Projects</h3>
+            <p>Turning semester assignments into polished project work with clear documentation.</p>
+          </article>
+          <article class="focus-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2v20"></path>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </span>
+            <h3>Problem Solving</h3>
+            <p>Practicing logic, algorithms, and structured thinking for stronger programming skills.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="section" aria-labelledby="about-title">
+        <div class="about-band">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> Portfolio in progress</p>
+            <h2 id="about-title">About Prakrati</h2>
+          </div>
+          <div>
+            <p>
+              Prakrati Sharma is currently studying in the 4th semester of BCA. Her goal is
+              to keep improving through practical projects, consistent learning, and a clear
+              understanding of how technology solves real problems.
+            </p>
+            <div class="skill-tags" aria-label="Skills and interests">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>C Programming</span>
+              <span>Java Basics</span>
+              <span>DBMS</span>
+              <span>UI Design</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div class="footer-inner page-shell">
+        <p>Designed for Prakrati Sharma's student portfolio.</p>
+        <a class="button secondary" href="mailto:prakrati.sharma@example.com">prakrati.sharma@example.com</a>
+      </div>
+    </footer>
+  </body>
 </html>

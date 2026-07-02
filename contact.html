@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contact page for Prakrati Sharma, a 4th semester BCA student."
+    />
+    <title>Contact | Prakrati Sharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --ink: #09090b;
+        --muted: #52525b;
+        --soft: #e4e4e7;
+        --primary: #18181b;
+        --accent: #2563eb;
+        --accent-soft: #dbeafe;
+        --green: #16a34a;
+        --shadow: 0 24px 70px rgba(24, 24, 27, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 5%, rgba(37, 99, 235, 0.13), transparent 30%),
+          linear-gradient(135deg, #fafafa 0%, #f4f4f5 48%, #eef2ff 100%);
+        font-family: "Archivo", Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page-shell {
+        width: min(1160px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 16px;
+        z-index: 10;
+        padding: 16px 0 0;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 14px;
+        border: 1px solid rgba(228, 228, 231, 0.9);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 12px 35px rgba(24, 24, 27, 0.08);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: var(--primary);
+        font-size: 0.95rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-links a,
+      .button {
+        border-radius: 999px;
+        transition:
+          background 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .nav-links a {
+        padding: 10px 14px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible,
+      .nav-links a.active {
+        color: var(--ink);
+        background: #f4f4f5;
+      }
+
+      .contact-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.88fr) minmax(320px, 1.12fr);
+        gap: 28px;
+        align-items: stretch;
+        min-height: calc(100vh - 104px);
+        padding: 72px 0 44px;
+      }
+
+      .intro-panel,
+      .form-panel,
+      .contact-card {
+        border: 1px solid rgba(228, 228, 231, 0.95);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: var(--shadow);
+      }
+
+      .intro-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 44px;
+        padding: 34px;
+        border-radius: 28px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 18px;
+        padding: 8px 12px;
+        border: 1px solid var(--soft);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--muted);
+        font-size: 0.91rem;
+        font-weight: 700;
+      }
+
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.12);
+      }
+
+      h1 {
+        max-width: 640px;
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(3rem, 6.4vw, 6.2rem);
+        line-height: 0.92;
+        letter-spacing: 0;
+      }
+
+      .intro-copy {
+        max-width: 590px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.7vw, 1.15rem);
+        line-height: 1.75;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .contact-card {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 14px;
+        align-items: center;
+        padding: 16px;
+        border-radius: 20px;
+        transition:
+          border-color 180ms ease,
+          box-shadow 180ms ease,
+          transform 180ms ease;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(37, 99, 235, 0.42);
+        box-shadow: 0 18px 44px rgba(24, 24, 27, 0.09);
+      }
+
+      .icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border-radius: 15px;
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .contact-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .contact-card strong {
+        display: block;
+        margin-top: 3px;
+        color: var(--ink);
+        font-size: 1rem;
+      }
+
+      .form-panel {
+        padding: 30px;
+        border-radius: 28px;
+      }
+
+      .form-head {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+
+      .form-head h2 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+      }
+
+      .form-head p {
+        max-width: 360px;
+        margin: 8px 0 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .badge {
+        flex: 0 0 auto;
+        padding: 9px 12px;
+        border-radius: 999px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 0.86rem;
+        font-weight: 800;
+      }
+
+      form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--primary);
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--soft);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ink);
+        font: inherit;
+        outline: none;
+        transition:
+          border-color 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease;
+      }
+
+      input,
+      select {
+        height: 52px;
+        padding: 0 15px;
+      }
+
+      textarea {
+        min-height: 154px;
+        resize: vertical;
+        padding: 15px;
+        line-height: 1.6;
+      }
+
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        border-color: rgba(37, 99, 235, 0.72);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.13);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .button.primary {
+        color: #fff;
+        background: var(--accent);
+        box-shadow: 0 14px 30px rgba(37, 99, 235, 0.24);
+      }
+
+      .button.secondary {
+        border-color: var(--soft);
+        background: rgba(255, 255, 255, 0.76);
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .button.primary:hover,
+      .button.primary:focus-visible {
+        background: #1d4ed8;
+      }
+
+      .button.secondary:hover,
+      .button.secondary:focus-visible {
+        border-color: #cbd5e1;
+        background: #fff;
+      }
+
+      .form-note {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+
+      .footer {
+        padding: 34px 0 28px;
+        border-top: 1px solid var(--soft);
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+
+      @keyframes floatIn {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .intro-panel,
+      .form-panel {
+        animation: floatIn 650ms ease both;
+      }
+
+      .form-panel {
+        animation-delay: 120ms;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media (max-width: 920px) {
+        .contact-hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          padding-top: 52px;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .page-shell {
+          width: min(100% - 24px, 1160px);
+        }
+
+        .site-header {
+          top: 10px;
+        }
+
+        .nav {
+          align-items: flex-start;
+          border-radius: 24px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .contact-hero {
+          padding: 44px 0 32px;
+        }
+
+        .intro-panel,
+        .form-panel {
+          padding: 22px;
+        }
+
+        .field-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .form-head,
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header page-shell">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="Prakrati Sharma home">
+          <span class="brand-mark">PS</span>
+          <span>Prakrati Sharma</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html#focus">Focus</a>
+          <a href="index.html#about">About</a>
+          <a class="active" href="contact.html" aria-current="page">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="contact-hero" aria-labelledby="contact-title">
+        <div class="intro-panel">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> Open for academic collaboration</p>
+            <h1 id="contact-title">Let's Connect</h1>
+            <p class="intro-copy">
+              Reach out to Prakrati Sharma for academic discussions, beginner web projects,
+              class assignments, or portfolio feedback. A short, clear message is always welcome.
+            </p>
+          </div>
+
+          <ul class="contact-list" aria-label="Contact details">
+            <li>
+              <a class="contact-card" href="mailto:prakrati.sharma@example.com">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 4h16v16H4z"></path>
+                    <path d="m22 6-10 7L2 6"></path>
+                  </svg>
+                </span>
+                <span>
+                  Email
+                  <strong>prakrati.sharma@example.com</strong>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-card" href="tel:+9779800000000">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.35 1.9.66 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.31 1.84.53 2.8.66A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <span>
+                  Phone
+                  <strong>+977 9800000000</strong>
+                </span>
+              </a>
+            </li>
+            <li>
+              <div class="contact-card">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <span>
+                  Location
+                  <strong>Nepal</strong>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-panel">
+          <div class="form-head">
+            <div>
+              <h2>Send a Message</h2>
+              <p>Use this form layout as the contact section for the portfolio.</p>
+            </div>
+            <span class="badge">Student Portfolio</span>
+          </div>
+
+          <form action="mailto:prakrati.sharma@example.com" method="post" enctype="text/plain">
+            <div class="field-grid">
+              <div>
+                <label for="name">Your Name</label>
+                <input id="name" name="name" type="text" placeholder="Enter your name" required />
+              </div>
+              <div>
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div>
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic" required>
+                  <option value="">Choose a topic</option>
+                  <option>Academic project</option>
+                  <option>Portfolio feedback</option>
+                  <option>Collaboration</option>
+                  <option>General message</option>
+                </select>
+              </div>
+              <div>
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="Short subject" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Write your message here"
+                required
+              ></textarea>
+            </div>
+
+            <button class="button primary" type="submit">
+              Send Message
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 2 11 13"></path>
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+              </svg>
+            </button>
+            <p class="form-note">
+              This HTML-only form opens the visitor's email app. It can be connected to a backend later.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner page-shell">
+        <p>Designed for Prakrati Sharma's student portfolio.</p>
+        <a class="button secondary" href="index.html">Back to Home</a>
+      </div>
+    </footer>
+  </body>
+</html>
